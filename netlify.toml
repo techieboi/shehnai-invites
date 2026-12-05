@@ -5,3 +5,18 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/wedding-sample-media/assets/*"
+  to = "https://assets.saath.studio/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/wedding-sample-media/showcase/*"
+  to = "https://saath.studio/showcase/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/wedding-sample-media/monogram/*"
+  to = "https://logo.saath.studio/:splat"
+  status = 200
