@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation samples for approval</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5efe6; color: #30241f; font: 16px/1.5 Georgia, serif; }
+  main { max-width: 1150px; margin: auto; padding: 36px clamp(16px, 4vw, 52px) 48px; }
+  header { margin: 0 auto 28px; text-align: center; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.65rem); font-weight: normal; line-height: 1.1; }
+  header p { margin: 10px 0 0; }
+  .samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .sample h2 { font-size: 1.15rem; margin: 0 0 9px; font-weight: normal; }
+  .sample { container-type: inline-size; }
+  .frame {
+    position: relative; aspect-ratio: 780 / 1688; overflow: hidden; isolation: isolate;
+    background: var(--paper); border-radius: 8px; box-shadow: 0 12px 28px #2d201c28;
+    color: var(--ink); font-size: clamp(12px, 4.5cqw, 15px);
+  }
+  .jharokha { --paper: #351b20; --ink: #fff2dc; --gold: #e5bb73; --cover: url("public/snapshot-media/be889fdd1d40-120q7u0.webp"); }
+  .pichwai { --paper: #163832; --ink: #fff1dc; --gold: #eac796; --cover: url("public/snapshot-media/8e5a8cd7c931-11efrod.webp"); }
+  .ivory { --paper: #faf4e7; --ink: #443321; --gold: #876538; --cover: url("public/snapshot-media/475f16dcceeb-8499if.webp"); }
+  .inside { position: absolute; inset: 0; overflow: auto; text-align: center; padding: 5%; }
+  .letter {
+    display: grid; align-content: center; gap: .9em; min-height: 100%; padding: 7% 6%;
+    border: 3px double var(--gold); border-radius: 45% 45% 4px 4px / 13% 13% 4px 4px;
+    background: radial-gradient(ellipse at 50% 6%, color-mix(in srgb, var(--gold) 16%, var(--paper)), var(--paper) 66%);
+  }
+  .inside p, .inside h3, .inside ul { margin: 0; }
+  .monogram { color: var(--gold); font-style: italic; font-size: 1.5em; }
+  .occasion, .place, .cover-copy {
+    text-transform: uppercase; font: 600 .74em/1.4 system-ui, sans-serif; letter-spacing: .13em;
+  }
+  .occasion, .place { color: var(--gold); }
+  .inside h3 { font-size: 8.5cqw; font-weight: normal; line-height: 1.04; }
+  .events { list-style: none; padding: 0; }
+  .events li { padding: .45em 0; border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+  .cover, .panel { position: absolute; inset: 0; }
+  .cover { perspective: 900px; }
+  .panel { background: var(--cover) center / 100% 100%; transition: transform .9s ease, opacity .9s ease; pointer-events: none; }
+  .jharokha .left { clip-path: inset(0 50% 0 0); transform-origin: left; }
+  .jharokha .right { clip-path: inset(0 0 0 50%); transform-origin: right; }
+  .jharokha.open .left { transform: rotateY(-77deg) translateX(-28%); opacity: 0; }
+  .jharokha.open .right { transform: rotateY(77deg) translateX(28%); opacity: 0; }
+  .pichwai .panel { transform-origin: 50% 56%; }
+  .pichwai .right { display: none; }
+  .pichwai.open .panel { transform: scale(1.23); opacity: 0; }
+  .bloom { display: none; position: absolute; top: 56%; left: 50%; pointer-events: none; }
+  .pichwai .bloom { display: block; }
+  .petal {
+    --angle: 0deg; position: absolute; bottom: 0; left: -6cqw; width: 12cqw; height: 33cqw;
+    border-radius: 76% 5% 72% 43%; border: 1px solid #eac08b;
+    background: linear-gradient(0deg, #fff1c9, #f3aab0 66%, #bd556a);
+    transform: rotate(-26deg) scale(.4); transform-origin: bottom; opacity: 0;
+  }
+  .petal:nth-child(1) { --angle: -64deg; }
+  .petal:nth-child(2) { --angle: -37deg; }
+  .petal:nth-child(4) { --angle: 34deg; }
+  .petal:nth-child(5) { --angle: 62deg; }
+  .open .petal { animation: bloom .95s ease both; }
+  @keyframes bloom {
+    18% { opacity: 1; }
+    72% { opacity: .9; transform: rotate(var(--angle)) scale(1); }
+    100% { opacity: 0; transform: rotate(var(--angle)) scale(1.2); }
+  }
+  .ivory .left { clip-path: polygon(0 0, 100% 0, 100% 16%, 50% 50%, 0 16%); transform-origin: top; }
+  .ivory .right { clip-path: polygon(0 16%, 50% 50%, 100% 16%, 100% 100%, 0 100%); transform-origin: bottom; }
+  .ivory.open .left { transform: rotateX(75deg) translateY(-22%); opacity: 0; }
+  .ivory.open .right { transform: translateY(40%); opacity: 0; }
+  .cover-copy {
+    position: absolute; z-index: 1; top: 15.3%; left: 11%; width: 78%; padding: .32em 0;
+    color: #fff6e9; text-align: center; background: #252e42; pointer-events: none;
+  }
+  .pichwai .cover-copy { background: #142639; }
+  .ivory .cover-copy { background: #e7e1d6; color: #332924; }
+  .seal {
+    position: absolute; z-index: 1; inset: 44.9% auto auto 50%; width: 19cqw; aspect-ratio: 1;
+    display: grid; place-items: center; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(circle, #e4d3ac, #d5bc8e); color: #594127;
+    font-size: 6.7cqw; font-style: italic; pointer-events: none;
+  }
+  .open .cover { visibility: hidden; pointer-events: none; transition: visibility 0s .95s; }
+  .open .cover-copy, .open .seal { opacity: 0; transition: opacity .22s; }
+  button { font: inherit; cursor: pointer; }
+  .tap { position: absolute; z-index: 2; inset: 0; width: 100%; border: 0; background: transparent; color: inherit; }
+  .tap:focus-visible { outline: 3px solid #75bdff; outline-offset: -5px; }
+  .reset {
+    justify-self: center; color: var(--ink); border-radius: 99px; border: 1px solid var(--gold);
+    background: transparent; padding: .32em .95em;
+  }
+  .reset:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  footer { margin: 26px 0 0; font-size: .88rem; text-align: center; color: #66544a; }
+  @media (max-width: 720px) {
+    .samples { grid-template-columns: 1fr; max-width: 360px; margin: auto; gap: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Invitation samples</h1>
+    <p>Tap the doors, lotus or wax seal to open each invitation.</p>
+  </header>
+  <div class="samples">
+    <section class="sample" aria-labelledby="jharokha">
+      <h2 id="jharokha">Jharokha · Wedding</h2>
+      <div class="frame jharokha">
+        <div class="inside" inert>
+          <div class="letter">
+            <p class="monogram" aria-hidden="true">A &amp; R</p>
+            <p class="occasion">Together with their families</p>
+            <h3>Aanya &amp; Rohan</h3>
+            <p>Invite you to celebrate their wedding.</p>
+            <p class="place">Jaipur, Rajasthan</p>
+            <ul class="events">
+              <li><strong>Mehndi</strong><br>Friday, 19 November · 4 pm</li>
+              <li><strong>Sangeet</strong><br>Saturday, 20 November · 7 pm</li>
+              <li><strong>Wedding ceremony</strong><br>Sunday, 21 November 2027 · 5:30 pm</li>
+            </ul>
+            <p>RSVP by 1 November</p>
+            <button class="reset" type="button">Close invitation</button>
+          </div>
+        </div>
+        <div class="cover">
+          <div class="panel left"></div><div class="panel right"></div>
+          <span class="cover-copy">To a wedding in Jaipur</span>
+          <button class="tap" type="button" aria-label="Open Aanya and Rohan’s invitation"></button>
+        </div>
+      </div>
+    </section>
+    <section class="sample" aria-labelledby="pichwai">
+      <h2 id="pichwai">Pichwai · Engagement</h2>
+      <div class="frame pichwai">
+        <div class="inside" inert>
+          <div class="letter">
+            <p class="monogram" aria-hidden="true">M &amp; A</p>
+            <p class="occasion">An invitation to the engagement of</p>
+            <h3>Meera &amp; Arjun</h3>
+            <p>Join us in the garden as we exchange rings, then stay for dinner with our families.</p>
+            <p class="place">Saturday, 14 August 2027<br>Bengaluru, Karnataka</p>
+            <ul class="events">
+              <li><strong>Ring ceremony</strong> · 4 pm</li>
+              <li><strong>Dinner</strong> · 6:30 pm</li>
+            </ul>
+            <p>Garden party attire</p>
+            <button class="reset" type="button">Close invitation</button>
+          </div>
+        </div>
+        <div class="cover">
+          <div class="panel"></div>
+          <span class="cover-copy">To an engagement in Bengaluru</span>
+          <div class="bloom" aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+          <button class="tap" type="button" aria-label="Open Meera and Arjun’s invitation"></button>
+        </div>
+      </div>
+    </section>
+    <section class="sample" aria-labelledby="ivory">
+      <h2 id="ivory">Ivory · Save the date</h2>
+      <div class="frame ivory">
+        <div class="inside" inert>
+          <div class="letter">
+            <p class="monogram" aria-hidden="true">T &amp; D</p>
+            <p class="occasion">Save the date</p>
+            <h3>Tara &amp; Dev</h3>
+            <p>We’re getting married and would love to celebrate with you.</p>
+            <p class="place">Saturday, 11 December 2027<br>Udaipur, Rajasthan</p>
+            <p>Formal invitation to follow.</p>
+            <button class="reset" type="button">Close invitation</button>
+          </div>
+        </div>
+        <div class="cover">
+          <div class="panel left"></div><div class="panel right"></div>
+          <span class="cover-copy">Save the date in Udaipur</span>
+          <span class="seal" aria-hidden="true">TD</span>
+          <button class="tap" type="button" aria-label="Open Tara and Dev’s save-the-date"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>Approval samples with fictional event details. Cover artwork by Saath Studio.</footer>
+</main>
+<script>
+  document.querySelectorAll(".frame").forEach(frame => {
+    const cover = frame.querySelector(".cover");
+    const inside = frame.querySelector(".inside");
+    const openButton = frame.querySelector(".tap");
+    const closeButton = frame.querySelector(".reset");
+    const title = inside.querySelector("h3");
+    title.tabIndex = -1;
+
+    openButton.addEventListener("click", () => {
+      frame.classList.add("open");
+      cover.inert = true;
+      inside.inert = false;
+      title.focus({ preventScroll: true });
+    });
+
+    closeButton.addEventListener("click", () => {
+      frame.classList.remove("open");
+      inside.inert = true;
+      cover.inert = false;
+      inside.scrollTop = 0;
+      openButton.focus({ preventScroll: true });
+    });
+  });
+</script>
+</body>
+</html>

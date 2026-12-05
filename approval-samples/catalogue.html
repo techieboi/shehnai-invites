@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitation template catalogue · Shehnai Invites</title>
+  <link rel="stylesheet" href="catalogue.css">
+  <script defer src="catalogue-data.js"></script>
+  <script defer src="catalogue.js"></script>
+</head>
+<body>
+  <header>
+    <p class="brand">Shehnai Invites</p>
+    <h1>Invitation template catalogue</h1>
+    <p>Open a full invitation and try its opening, scratch cards, and scroll effects.</p>
+  </header>
+  <main>
+    <form id="filters" class="filters">
+      <label>Find a design<input name="search" type="search" placeholder="Search names, artwork, or openings"></label>
+      <label>Occasion<select name="occasion"><option value="">All occasions</option></select></label>
+      <label>Format<select name="mode"><option value="">All formats</option></select></label>
+    </form>
+    <details class="personalize">
+      <summary>Personalize the invitations</summary>
+      <form id="details" class="filters">
+        <label>Names<input name="names" value="Aanya &amp; Rohan" maxlength="100"></label>
+        <label>Date<input name="date" type="date" value="2027-11-21"></label>
+        <label>City<input name="city" value="Jaipur" maxlength="80"></label>
+      </form>
+    </details>
+    <p id="result-count" role="status"></p>
+    <div class="grid" id="designs"></div>
+    <noscript><p>Enable JavaScript to browse and personalize the catalogue.</p></noscript>
+    <footer><a href="https://saath.studio/invites">Saath Studio reference catalogue</a> · Local approval previews</footer>
+  </main>
+  <template id="design-card">
+    <article class="card">
+      <a class="cover-button"><img alt="" width="320" height="410" loading="lazy"></a>
+      <div class="card-copy">
+        <p class="overline card-meta"></p>
+        <h2></h2>
+        <p class="card-action"></p>
+        <a class="card-link">Open interactive invitation <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

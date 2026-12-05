@@ -73,3 +73,61 @@ if (upload) {
     }
   });
 }
+
+const ramWalk = document.querySelector("[data-ram-walk]");
+if (ramWalk) {
+  const runway = ramWalk.closest(".ayodhya-runway");
+  const scenes = [...ramWalk.querySelectorAll(".ram-scene")];
+  const title = ramWalk.querySelector("[data-ram-title]");
+  const kicker = ramWalk.querySelector("[data-ram-kicker]");
+  const subtitle = ramWalk.querySelector("[data-ram-subtitle]");
+  const progress = ramWalk.querySelector("[data-ram-progress]");
+  const meter = ramWalk.querySelector(".ram-meter");
+  const next = ramWalk.querySelector("[data-ram-next]");
+  const couple = ramWalk.dataset.couple || "Our wedding";
+  const date = ramWalk.dataset.date || "A date to remember";
+  const city = ramWalk.dataset.city || "Ayodhya";
+  const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const labels = [
+    ["AN EVENING IN AYODHYA", couple, date ? date.toUpperCase() + " · " + city.toUpperCase() : city.toUpperCase(), "Walk toward the temple ↓", "ARRIVAL"],
+    ["THE FAMILY BLESSING", "A moment together", "WITH THE BLESSINGS OF OUR FAMILIES", "See the celebrations ↓", "THE BLESSING"],
+    ["BY THE SARAYU", "Join us in Ayodhya", date ? date.toUpperCase() + " · " + city.toUpperCase() : city.toUpperCase(), "Open the invitation ↓", "THE CELEBRATION"],
+  ];
+  let active = 0;
+  function show(index, amount) {
+    active = Math.max(0, Math.min(2, index));
+    scenes.forEach((scene, i) => scene.classList.toggle("is-active", i === active));
+    kicker.textContent = labels[active][0];
+    title.textContent = labels[active][1];
+    subtitle.textContent = labels[active][2];
+    progress.textContent = labels[active][4] + " · " + (active + 1) + " / 3";
+    next.textContent = labels[active][3];
+    meter.style.setProperty("--ram-progress", String(amount ?? active / 2));
+  }
+  function update() {
+    if (prefersReduced.matches) return;
+    const travel = Math.max(1, runway.offsetHeight - ramWalk.offsetHeight);
+    const amount = Math.max(0, Math.min(1, -runway.getBoundingClientRect().top / travel));
+    show(Math.min(2, Math.floor(amount * 3)), amount);
+  }
+  let queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }
+  next.addEventListener("click", () => {
+    if (active < 2 && !prefersReduced.matches) {
+      const travel = runway.offsetHeight - ramWalk.offsetHeight;
+      const target = runway.getBoundingClientRect().top + window.scrollY + travel * ((active + 1) / 3 + .02);
+      window.scrollTo({ top:target, behavior:"smooth" });
+    } else if (active < 2) {
+      show(active + 1, (active + 1) / 2);
+    } else {
+      document.querySelector("#events")?.scrollIntoView({ behavior:prefersReduced.matches ? "auto" : "smooth" });
+    }
+  });
+  window.addEventListener("scroll", onScroll, { passive:true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+}

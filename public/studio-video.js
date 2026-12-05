@@ -21,6 +21,21 @@ const palettes = {
 const duration = 7200;
 let previousUrl;
 
+try {
+  const saved = JSON.parse(sessionStorage.getItem("shehnai-package-draft") || "null");
+  if (saved) {
+    for (const [name, value] of Object.entries(saved)) {
+      const input = form.elements.namedItem(name);
+      if (!input) continue;
+      if (input instanceof RadioNodeList) {
+        const option = [...input].find(item => item.value === value);
+        if (option) option.checked = true;
+      } else input.value = value;
+    }
+    sessionStorage.removeItem("shehnai-package-draft");
+  }
+} catch { /* Ignore a blocked or malformed local draft. */ }
+
 function centered(context, value, y, size, maxWidth) {
   let fontSize = size;
   context.font = fontSize + "px Georgia";

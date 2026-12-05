@@ -128,4 +128,33 @@ button:disabled { opacity: .56; cursor: wait; }
 .nilambar { background: #edf3f8; --accent:#315575; --line:#c3d8e4; }
 .kahani { background: #f5ede1; --accent:#711d36; --line:#e2c9aa; }
 .draft-banner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.invite-ayodhya { max-width: 100%; padding: 0 0 6rem; }
+.invite-ayodhya > section:not(.ayodhya-runway) { width: min(100% - 2rem, 860px); margin: 1rem auto; }
+.skip-walk { position: absolute; z-index: 5; left: .75rem; top: .75rem; padding: .4rem .65rem; transform: translateY(-180%); color: white; background: #151629; }
+.skip-walk:focus { transform: none; }
+.ayodhya-runway { position: relative; width: 100%; height: 285svh; margin: 0; padding: 0; border: 0; border-radius: 0; background: #0b1022; box-shadow: none; }
+.ayodhya-stage { position: sticky; top: 0; isolation: isolate; overflow: hidden; width: 100%; height: 100svh; min-height: 480px; color: #fff3dc; background: #0a1023; }
+.ram-scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .8s ease, transform 1.4s ease; }
+.ram-scene.is-active { opacity: 1; transform: scale(1); }
+.ram-vignette { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg,#07102174 0%,#07102112 37%,#071021a3 72%,#071021ed 100%); }
+.ram-top { position: absolute; top: 1rem; left: 1rem; right: 1rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem; color: #f4dfb2; font-size: .65rem; letter-spacing: .12em; }
+.ram-top a { color: inherit; text-decoration: none; }
+.ram-top i { color: #e2bd79; font-style: normal; }
+.ram-top span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ram-copy { position: absolute; left: 1rem; right: 1rem; bottom: clamp(8rem, 22vh, 12rem); text-align: center; text-shadow: 0 2px 22px #08091699; }
+.ram-copy .eyebrow { color: #eed19a; letter-spacing: .18em; }
+.ram-copy h1 { margin: .35rem auto; color: #fff4de; font: 500 clamp(2.8rem, 9vw, 6rem)/.92 Georgia,serif; }
+.ram-copy p:last-child { color: #f4dfb2; letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }
+.ram-controls { position: absolute; left: 1rem; right: 1rem; bottom: max(1.1rem,env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: .65rem; color: #f2d49b; font-size: .65rem; letter-spacing: .12em; }
+.ram-controls button { color: #fff4de; background: #13192bc9; border-color: #dec18b; }
+.ram-meter { position: relative; display: block; width: min(100%,24rem); height: 2px; background: #fff6; }
+.ram-meter i { display: block; width: 100%; height: 100%; background: #e1bc77; transform: scaleX(var(--ram-progress,0)); transform-origin: left; }
+.ayodhya-events { padding-block: clamp(2rem,7vw,4.5rem); background: #f6eddf; }
+.ayodhya-events h2, .invite-ayodhya #rsvp h2 { color: #4a2c25; font: 500 clamp(2.3rem,6vw,3.7rem)/1 Georgia,serif; }
+.ayodhya-events article { border-color: #cbb28c; }
+.invite-ayodhya #rsvp { background: #151a2d; color: #f8efdf; }
+.invite-ayodhya #rsvp h2 { color: #f1d7a5; }
+.invite-ayodhya #rsvp label, .invite-ayodhya #rsvp small { color: #f4dfb2; }
+.invite-ayodhya #rsvp input, .invite-ayodhya #rsvp textarea, .invite-ayodhya #rsvp select { color: #271c1a; }
+@media (prefers-reduced-motion: reduce) { .ram-scene { transition: none; transform: none; } .ayodhya-runway { height: auto; } .ayodhya-stage { position: relative; } }
 @media (max-width: 460px) { .name-fields { grid-template-columns: 1fr; } }

@@ -1,5 +1,6 @@
 const TTL = 60 * 60 * 24 * 30;
-const styles = { jharokha: "Jharokha", ivory: "Ivory", deepotsav: "Deepotsav", ayodhya: "Ayodhya Dham", shiv: "Shiv Vivah", resham: "Resham", makhmal: "Makhmal", sangamarmar: "Sangamarmar", nilambar: "Nilambar", kahani: "Kahani", garden: "Lotus Garden", royal: "Palace at Dusk" };
+const styles = { jharokha: "Jharokha", ivory: "Ivory", deepotsav: "Deepotsav", ayodhya: "Ayodhya Dham", shalimar: "Shalimar", shiv: "Shiv Vivah", resham: "Resham", makhmal: "Makhmal", sangamarmar: "Sangamarmar", nilambar: "Nilambar", kahani: "Kahani", garden: "Lotus Garden", royal: "Palace at Dusk" };
+const recreationStyles = { deepotsav: styles.deepotsav, ayodhya: styles.ayodhya, ivory: styles.ivory, jharokha: styles.jharokha, shalimar: styles.shalimar };
 const security = {
   "content-type": "text/html; charset=utf-8",
   "cache-control": "no-store",
@@ -36,7 +37,7 @@ const redirect = (location, cookie) => new Response(null, {
   status: 303,
   headers: { "location": location, "cache-control": "no-store", ...(cookie ? { "set-cookie": cookie } : {}) },
 });
-const cookie = (value, age) => `saath_session=${value}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Lax`;
+const cookie = (value, age) => `shehnai_session=${value}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Lax`;
 const routeWedding = id => `/studio/weddings/${id}`;
 const error = (title, message, status = 400) => page(title, `<p>${escape(message)}</p><p><a href="/studio">Back to Studio</a></p>`, status);
 const field = (label, name, value = "", settings = "") =>
@@ -48,7 +49,7 @@ function page(title, body, status = 200, theme = "ivory", publicInvite = false, 
   <title>${escape(title)} | Shehnai Invites</title>${share}<link rel="stylesheet" href="/studio.css">
   <body class="${escape(theme)}"><header><a class="brand" href="/"><img src="/brand/shehnai-mark.png" alt="" width="34" height="34"> <span>Shehnai Invites</span></a>
   ${publicInvite ? "" : '<nav><a href="/invites">Designs</a><a href="/studio/logo">Monogram</a><a href="/studio">My weddings</a></nav>'}</header>
-  <main${publicInvite ? ' class="invite-main"' : ""}>${publicInvite ? "" : `<h1>${escape(title)}</h1>`}${body}</main></body></html>`, { status, headers: security });
+  <main${publicInvite ? ` class="invite-main invite-${escape(theme)}"` : ""}>${publicInvite ? "" : `<h1>${escape(title)}</h1>`}${body}</main></body></html>`, { status, headers: security });
 }
 
 function text(form, key, max) {
@@ -56,7 +57,7 @@ function text(form, key, max) {
 }
 
 async function owner(request, env) {
-  const value = /(?:^|;\s*)saath_session=([a-f0-9]{64})(?:;|$)/.exec(request.headers.get("cookie") ?? "")?.[1];
+  const value = /(?:^|;\s*)(?:shehnai_session|saath_session)=([a-f0-9]{64})(?:;|$)/.exec(request.headers.get("cookie") ?? "")?.[1];
   if (!value) return null;
   return database(env, "SELECT owner_id FROM sessions WHERE token_hash=? AND expires_at>?", await digest(value), Date.now()).first("owner_id");
 }
@@ -177,12 +178,23 @@ async function invitePage(env, wedding, invite, origin, previewDetails = "") {
   const formattedDate = wedding.wedding_at
     ? new Intl.DateTimeFormat("en-IN", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Kolkata" }).format(new Date(wedding.wedding_at + ":00+05:30"))
     : "";
-  return page(wedding.couple, `${previewDetails ? '<div class="draft-banner"><strong>Invitation preview</strong><a href="#draft-details">Edit or save your invitation</a></div>' : ""}<section class="invite-cover">
+  const ayodhyaWalk = wedding.style === "ayodhya" ? `<a class="skip-walk" href="#events">Skip the walk and read the invitation</a>
+    <section class="ayodhya-runway" id="walk" aria-label="A walk through the wedding">
+      <div class="ayodhya-stage" data-ram-walk data-couple="${escape(wedding.couple)}" data-date="${escape(formattedDate)}" data-city="Ayodhya">
+        <img class="ram-scene is-active" src="/wedding-sample/redesigned/avni-arjun-temple.webp" alt="" fetchpriority="high">
+        <img class="ram-scene" src="/wedding-sample/redesigned/avni-arjun-mandapa.webp" alt="" loading="lazy">
+        <img class="ram-scene" src="/wedding-sample/redesigned/avni-arjun-saryu.webp" alt="" loading="lazy">
+        <div class="ram-vignette"></div><header class="ram-top"><a href="#walk" aria-label="Start invitation">SHEHNAI <i>✦</i> AYODHYA</a><span>${invite ? escape(invite.household) : "WEDDING INVITATION"}</span></header>
+        <div class="ram-copy" aria-live="polite"><p class="eyebrow" data-ram-kicker>AN EVENING IN AYODHYA</p><h1 data-ram-title>${escape(wedding.couple)}</h1><p data-ram-subtitle>${escape(formattedDate)} · AYODHYA</p></div>
+        <div class="ram-controls"><span data-ram-progress>ARRIVAL · 1 / 3</span><button type="button" data-ram-next>Walk toward the temple ↓</button><span class="ram-meter"><i></i></span></div>
+      </div>
+    </section>` : `<section class="invite-cover">
     <p class="eyebrow">${escape(occasions[wedding.occasion] ?? "Wedding")}</p><h1>${escape(wedding.couple)}</h1>
     <p>${escape(wedding.note || "We would love to celebrate with you.")}</p>
     ${formattedDate ? `<p>${escape(formattedDate)} IST</p><span class="countdown" data-countdown="${escape(wedding.wedding_at)}:00+05:30"></span>
     ${wedding.id ? `<a href="${guestPath}/calendar">Save the wedding date</a>` : ""}` : ""}
-    </section>${events.length ? `<section id="events"><h2>The celebrations</h2>
+    </section>`;
+  return page(wedding.couple, `${previewDetails ? '<div class="draft-banner"><strong>Invitation preview</strong><a href="#draft-details">Edit or save your invitation</a></div>' : ""}${ayodhyaWalk}${events.length ? `<section id="events" class="${wedding.style === "ayodhya" ? "ayodhya-events" : ""}"><h2>${wedding.style === "ayodhya" ? "The celebrations" : "The celebrations"}</h2>
       ${events.map(event => `<article><h3>${escape(event.name)}</h3><p>${escape(event.when)}<br>${escape(event.where)}</p>
       ${event.where ? `<a href="${venueLink(event.where)}" rel="noreferrer">Get directions</a>` : ""}${event.dress ? `<p>Dress code: ${escape(event.dress)}</p>` : ""}</article>`).join("")}</section>` : ""}
     ${invite ? `<section id="rsvp"><h2>RSVP for ${escape(invite.household)}</h2>
@@ -276,7 +288,8 @@ const designImages = {
   ivory: "/snapshot-media/2905fe31d9d7-1jv4g3o.webp",
   jharokha: "/snapshot-media/dda8d13a7110-1hnenxp.webp",
   deepotsav: "/snapshot-media/6d238df28417-1r5m2yd.webp",
-  ayodhya: "/snapshot-media/94c02aab7753-1s9hxkv.webp",
+  ayodhya: "/wedding-sample/redesigned/avni-arjun-temple.webp",
+  shalimar: "/snapshot-media/70cc04a3d506-walk-shalimar-poster.jpg",
   shiv: "/snapshot-media/1f3f43b4992b-walk-shiv-vivah-poster-v3.jpg",
   resham: "/snapshot-media/d163e2679c91-llglrg.webp",
   makhmal: "/snapshot-media/e604d03ace5d-1ak9qbp.webp",
@@ -324,11 +337,11 @@ function occasionOptions(selected) {
 
 function requestedStyle(url, fallback) {
   const design = url.searchParams.get("design");
-  const mapped = ({ ayodhya:"deepotsav", "walk-ram-mandir":"ayodhya", "walk-shiv-vivah":"shiv", kamal:"garden", "walk-haveli":"royal" })[design] ?? design;
+  const mapped = ({ ayodhya:"deepotsav", "walk-ram-mandir":"ayodhya", "walk-shalimar":"shalimar", "walk-shiv-vivah":"shiv", kamal:"garden", "walk-haveli":"royal" })[design] ?? design;
   return Object.hasOwn(styles, mapped) ? mapped : fallback;
 }
 function designOptions(selected) {
-  return Object.entries(styles).map(([id, label]) =>
+  return Object.entries(recreationStyles).map(([id, label]) =>
     `<label class="design-card"><input type="radio" name="style" value="${id}"${id === selected ? " checked" : ""}>
       <img src="${designImages[id]}" alt="" loading="lazy" width="180" height="210">
       <span>${escape(label)}</span></label>`).join("");
@@ -515,7 +528,7 @@ async function handle(request, env) {
   if (path === "/studio") return ownerId ? dashboard(env, ownerId) : accessPage();
   if (!ownerId) return redirect("/studio");
   if (path === "/studio/logout" && form) {
-    const secret = /(?:^|;\s*)saath_session=([a-f0-9]{64})/.exec(request.headers.get("cookie"))[1];
+    const secret = /(?:^|;\s*)(?:shehnai_session|saath_session)=([a-f0-9]{64})/.exec(request.headers.get("cookie"))[1];
     await database(env, "DELETE FROM sessions WHERE token_hash=?", await digest(secret)).run();
     return redirect("/studio", cookie("", 0));
   }

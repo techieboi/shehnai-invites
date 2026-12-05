@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive invitation sample</title>
+  <link rel="stylesheet" href="sample.css">
+  <link rel="stylesheet" href="template.css">
+  <script defer src="catalogue-data.js"></script>
+  <script defer src="template.js"></script>
+  <script defer src="sample.js"></script>
+</head>
+<body class="template">
+  <div class="gate" hidden>
+    <div class="stage">
+      <span class="leaf left"></span><span class="leaf right"></span>
+      <div class="gate-effects" aria-hidden="true"></div>
+      <div class="gate-caption"><p></p><button class="open-button" type="button">Open invitation</button></div>
+      <a class="skip" href="#invitation">Skip opening</a>
+      <a class="gate-back" href="catalogue.html">All designs</a>
+    </div>
+  </div>
+  <main class="invite" id="invitation">
+    <div class="hero">
+      <img class="hero-art" alt="" fetchpriority="high">
+      <div class="hero-copy">
+        <p id="welcome"></p>
+        <h1 tabindex="-1"></h1>
+        <p class="hero-ornament" aria-hidden="true">❧ ✦ ❧</p>
+        <p class="city"></p>
+      </div>
+      <a class="scroll-cue" href="#first-section">Scroll down ↓</a>
+    </div>
+    <section class="film-section" hidden>
+      <h2 class="reveal">The invitation film</h2>
+      <video controls playsinline preload="metadata" aria-label="Invitation film"></video>
+    </section>
+    <section class="walk-section" hidden aria-label="Scroll through the invitation scenes">
+      <div class="walk-screen">
+        <video muted playsinline preload="metadata" aria-label="Scroll-controlled wedding scenes" hidden></video>
+        <img alt="" hidden>
+        <p class="walk-caption"></p>
+        <a href="#date">Skip to the date ↓</a>
+      </div>
+    </section>
+    <div class="paper">
+      <section id="date" aria-labelledby="date-title">
+        <h2 class="reveal" id="date-title">The date</h2>
+        <p class="reveal ornament" aria-hidden="true">❧ ✦ ❧</p>
+        <p class="reveal">Scratch to reveal the date</p>
+        <div class="scratch-grid reveal">
+          <div><button class="scratch" type="button" data-label="Day"><span aria-hidden="true"></span><canvas width="180" height="180" aria-hidden="true"></canvas></button><p class="label">Day</p></div>
+          <div><button class="scratch" type="button" data-label="Month"><span aria-hidden="true"></span><canvas width="180" height="180" aria-hidden="true"></canvas></button><p class="label">Month</p></div>
+          <div><button class="scratch" type="button" data-label="Year"><span aria-hidden="true"></span><canvas width="180" height="180" aria-hidden="true"></canvas></button><p class="label">Year</p></div>
+        </div>
+        <div class="date-detail" hidden aria-live="polite">
+          <p></p><button class="calendar" type="button">Add to calendar</button>
+        </div>
+      </section>
+      <section class="formal reveal">
+        <span class="monogram" aria-hidden="true"></span>
+        <p id="invite-copy"></p>
+        <h2 id="formal-names"></h2>
+        <p id="formal-date"></p>
+      </section>
+      <section id="story" class="reveal">
+        <h2>Our story</h2>
+        <p>A chance meeting, many cups of chai, and a celebration we’d love to share with you.</p>
+        <details><summary>Read our story</summary><p>We first met at dinner with friends. What started as a conversation about our favourite places to visit turned into weekends spent exploring them together.</p></details>
+      </section>
+      <section id="gallery" class="reveal">
+        <h2>Us, so far</h2>
+        <div class="gallery" tabindex="0" aria-label="Swipe through sample photos">
+          <figure><img src="../public/showcase/frames/bookshop-aisle/meera-aditya-640.webp" loading="lazy" alt="Sample couple portrait in a bookshop"><figcaption>Where it began</figcaption></figure>
+          <figure><img src="../public/showcase/frames/bookshop-window/meera-aditya-640.webp" loading="lazy" alt="Sample couple portrait by a shop window"><figcaption>Our favourite corner</figcaption></figure>
+          <figure><img src="../public/showcase/frames/bookshop-ladder/meera-aditya-640.webp" loading="lazy" alt="Sample portrait between the bookcases"><figcaption>One more book</figcaption></figure>
+        </div>
+      </section>
+      <section id="schedule"><h2 class="reveal">The celebrations</h2><ul class="events"></ul></section>
+      <section id="timer" class="reveal"><h2>The celebration begins</h2>
+        <div class="countdown"><span><strong>–</strong>Days</span><span><strong>–</strong>Hours</span><span><strong>–</strong>Minutes</span><span><strong>–</strong>Seconds</span></div><p></p>
+      </section>
+      <section id="location" class="reveal"><h2>Location</h2>
+        <p id="venue"></p>
+        <details><summary>Show directions</summary><a id="map" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></details>
+      </section>
+      <section id="reply" class="reveal"><h2>Will you join us?</h2>
+        <form class="rsvp">
+          <label for="guest">Your name</label><input id="guest" name="guest" type="text" required maxlength="80">
+          <div id="guest-counts"></div><button class="action" type="submit">Preview RSVP</button>
+          <div hidden role="status"><p>Sample reply</p><pre></pre></div>
+        </form>
+      </section>
+      <footer><a href="catalogue.html">All designs</a> · <a id="reference" target="_blank" rel="noopener noreferrer">Saath’s original preview</a> · Approval sample</footer>
+    </div>
+  </main>
+  <template id="event-template">
+    <li class="reveal"><p class="label"></p><h3></h3><p class="event-description"></p><button class="calendar" type="button">Add to calendar</button></li>
+  </template>
+  <template id="count-template">
+    <div class="reply-row">
+      <span></span><button type="button" data-step="-1">−</button><output aria-live="polite">1</output><button type="button" data-step="1">+</button>
+    </div>
+  </template>
+</body>
+</html>

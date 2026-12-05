@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111a26">
+<title>The Wedding Press · Mira &amp; Dev</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#111a26;--paper:#f8e8ca;--brass:#d2aa70;--red:#9f392e;--line:#e9bb8255;--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans)}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:5px}[hidden]{display:none!important}
+.skip{position:fixed;top:.8rem;left:.8rem;z-index:10;padding:.65rem 1rem;background:var(--ink);transform:translateY(-200%)}.skip:focus{transform:none}
+.runway{height:440svh}.stage{position:sticky;top:0;height:100svh;min-height:440px;isolation:isolate;overflow:hidden;display:grid;align-items:center;background:radial-gradient(ellipse at 74% 54%,#37322c,#111a26 62%)}
+.shop{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:var(--shop,1)}.shop img{width:100%;height:100%;object-fit:cover;object-position:52% 53%;transform-origin:53% 51%;transform:scale(var(--zoom,1))}
+.shop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1422f2,#0c1522a0 32%,#0c152208 69%),linear-gradient(0deg,#07101edb,transparent 33%)}
+.toolbar,.controls{position:absolute;z-index:4;left:clamp(1rem,5vw,5rem);right:clamp(1rem,5vw,5rem);display:flex;align-items:center;gap:.7rem}.toolbar{top:1.3rem;justify-content:space-between}.wordmark,.eyebrow,.control-label,.status,.button{font-size:.71rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em}.wordmark{text-decoration:none;color:var(--brass);white-space:nowrap}
+.toolbar-actions,.buttons{display:flex;align-items:center;gap:.55rem}.button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:.55rem .9rem;border:1px solid var(--line);background:#111a26bb;border-radius:3px;text-decoration:none}.button:hover{border-color:var(--brass)}.primary{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+.controls{bottom:1.35rem;flex-wrap:wrap;justify-content:space-between}.meter{flex-basis:100%;height:2px;background:#e9bb8238}.meter span{display:block;height:100%;background:var(--brass);transform:scaleX(var(--progress,0));transform-origin:left}.status{color:var(--brass);margin:0}.status span{color:var(--paper)}
+.editorial{z-index:2;width:min(100%,41rem);padding:1rem clamp(1.2rem,8vw,8rem);padding-right:0;pointer-events:none}.eyebrow{color:var(--brass);margin:0 0 .9rem}.editorial h1,.editorial h2{font:400 clamp(4rem,9vw,9rem)/.85 var(--serif);letter-spacing:-.035em;margin:0}.editorial h2{font-size:clamp(3.1rem,6.6vw,6.35rem)}.editorial h1 em{color:#e6ba83;font-weight:400}.editorial p:last-child{max-width:20rem;margin:1.05rem 0 0;line-height:1.5;color:#f9e7ccd9;font-size:clamp(.87rem,1.5vw,1.05rem)}
+.machine{position:absolute;right:6%;top:50%;translate:0 -50%;width:min(55vw,660px);aspect-ratio:1.18;opacity:var(--machine,0);perspective:850px}
+.bed{position:absolute;inset:10% 5% 8%;border:clamp(7px,1.4vw,19px) solid #22262a;border-radius:12px;box-shadow:0 25px 65px #080a11,inset 0 0 0 3px #907249,inset 0 0 55px #110d0b;background:repeating-linear-gradient(94deg,#3d3229,#40362b 2px,#362d25 4px,#362d25 12px);overflow:hidden;transform:rotateX(7deg) rotateZ(-3deg)}
+.bed::before,.bed::after{content:"";position:absolute;z-index:2;left:2%;right:2%;height:7px;border-radius:3px;background:linear-gradient(#272422,#a98c62,#4d4034);box-shadow:0 5px 10px #0007}.bed::before{top:12%}.bed::after{bottom:12%}
+.type{position:absolute;inset:23% 15%;display:grid;align-content:center;gap:.32rem;justify-items:center;opacity:calc(1 - var(--cover,0));transform:translateY(var(--type-drop,0px))}
+.row{display:flex;gap:clamp(2px,.4vw,7px)}.sort{display:grid;place-items:center;width:clamp(27px,5.2vw,66px);height:clamp(27px,5.4vw,70px);background:linear-gradient(145deg,#dfbc79,#78532d 57%,#38281a);border:1px solid #d6a46b;border-radius:2px;color:#ffe2a1;text-shadow:1px 2px #42230f;font:400 clamp(1.35rem,4vw,3.5rem)/1 var(--serif);box-shadow:0 4px 0 #1c1715,0 9px 12px #130d0c;transform:translate(var(--type-x,0px),var(--type-y,0px)) rotate(var(--type-angle,0deg));opacity:var(--sort-opacity,0)}
+.sort span{transform:scaleX(-1)}.amp{font:italic clamp(1rem,2vw,1.8rem)/1 var(--serif);color:#e5bb81}
+.roller{position:absolute;z-index:3;left:5%;right:5%;top:12%;height:12%;border-radius:8px;background:linear-gradient(#0a0e13,#544537 15%,#272629 34%,#101216 73%,#928065 94%,#27231e);box-shadow:0 9px 16px #09080bbd;opacity:var(--roller,0);transform:translateY(var(--roller-y,0%))}
+.platen{position:absolute;z-index:4;inset:12% 9%;background:linear-gradient(145deg,#62656a,#24262a 65%,#101317);border:3px solid #777573;box-shadow:0 12px 18px #131419;border-radius:5px;opacity:var(--platen,0);transform-origin:50% 0;transform:rotateX(var(--press-angle,84deg))}
+.sheet{position:absolute;z-index:5;left:22%;top:17%;width:58%;height:69%;display:grid;place-content:center;text-align:center;background:repeating-linear-gradient(106deg,#f8e8cc,#f7e5c7 3px,#f9e9ce 7px);box-shadow:0 11px 16px #18100c80,inset 0 0 25px #a76b372b;color:#503229;opacity:var(--sheet,0);transform:translateY(var(--peel,0%)) rotateZ(var(--paper-angle,0deg)) rotateX(var(--paper-tilt,0deg));transform-origin:50% 100%;padding:.5rem}
+.impression{opacity:var(--print,0);clip-path:inset(0 0 var(--ink-wipe,100%) 0)}.impression p{margin:.15rem auto;font:400 clamp(.65rem,1.24vw,1.1rem)/1.2 var(--serif);max-width:16ch}.impression strong{display:block;font:400 clamp(1.75rem,4vw,4rem)/1 var(--serif);color:#902d24;margin:.4rem auto}.impression .date{color:#6d4030;letter-spacing:.09em;text-transform:uppercase;font:600 clamp(.45rem,.95vw,.72rem)/1.3 var(--sans)}
+.details{padding:5rem 1.25rem;background:var(--paper);color:#352721;text-align:center}.details h2{font:400 clamp(3rem,8vw,6rem)/1 var(--serif);margin:.25rem auto}.details .eyebrow{color:#8a3f2f}.details p{line-height:1.5}.details .button{color:#352721;background:transparent;border-color:#a35338}.events{list-style:none;padding:0;margin:2rem auto;max-width:42rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.events li{border-top:1px solid #925742;padding-top:.85rem}.events strong{display:block;font:400 1.6rem var(--serif)}
+@media(max-width:700px){.stage{align-items:start}.editorial{padding:clamp(5rem,16svh,8.5rem) 1rem 0 1.15rem;width:100%}.editorial h1{font-size:clamp(4.25rem,18vw,7rem)}.editorial h2{font-size:clamp(2.9rem,11vw,4.7rem)}.editorial p:last-child{margin-top:.6rem}.shop:after{background:linear-gradient(180deg,#0a1422cc 9%,#0c152259 45%,#07101eac 100%)}.machine{top:61%;right:6%;width:88%;max-height:43svh}.controls,.toolbar{left:.8rem;right:.8rem}.toolbar-actions,.buttons{gap:.3rem}.button{font-size:.61rem;padding:.45rem .55rem}.events{grid-template-columns:1fr}}
+@media(max-height:545px) and (orientation:landscape){.stage{min-height:0}.controls{bottom:.55rem}.toolbar{top:.55rem}.editorial h1,.editorial h2{font-size:clamp(2.6rem,8vh,4rem)}.machine{width:min(47vw,62vh)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#details">Skip to wedding details</a>
+<main>
+<div class="runway" id="walk">
+  <section class="stage" aria-label="The Wedding Press walkthrough">
+    <div class="shop" aria-hidden="true"><img src="./wedding-press-shop.webp" width="1672" height="941" alt="" fetchpriority="high"></div>
+    <header class="toolbar">
+      <a class="wordmark" href="#walk" id="home">Shehnai Invites</a>
+      <div class="toolbar-actions"><button class="button" type="button" id="sound" aria-pressed="false">Sound off</button><a class="button" href="#details">Wedding details</a></div>
+    </header>
+    <div class="editorial">
+      <div data-copy="0"><p class="eyebrow">An invitation for</p><h1>Mira <em>&amp;</em> Dev</h1><p>For the people we want beside us.</p></div>
+      <div data-copy="1" hidden><p class="eyebrow">At the workbench</p><h2>Set the type.</h2><p>Two names, assembled letter by letter in brass.</p></div>
+      <div data-copy="2" hidden><p class="eyebrow">Fresh from the press</p><h2>The first print.</h2><p>Together with our families, we invite you to our wedding.</p></div>
+    </div>
+    <div class="machine" aria-hidden="true">
+      <div class="bed">
+        <div class="type"><div class="row"><b class="sort"><span>A</span></b><b class="sort"><span>R</span></b><b class="sort"><span>I</span></b><b class="sort"><span>M</span></b></div><i class="amp">&amp;</i><div class="row"><b class="sort"><span>V</span></b><b class="sort"><span>E</span></b><b class="sort"><span>D</span></b></div></div>
+        <div class="roller"></div><div class="platen"></div>
+      </div>
+      <div class="sheet">
+        <div class="impression"><p>Together with our families</p><strong>Mira &amp; Dev</strong><p>invite you to celebrate their wedding</p><p class="date">12 December 2027 · Jaipur</p></div>
+      </div>
+    </div>
+    <footer class="controls">
+      <p class="status"><span id="chapter">01 / 03</span> · <span id="chapter-name">The shop window</span></p>
+      <div class="buttons"><button type="button" class="button" id="back" hidden>↑ Previous scene</button><button type="button" class="button primary" id="next">Step inside ↓</button></div>
+      <div class="meter" id="meter" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    </footer>
+  </section>
+</div>
+<section class="details" id="details" aria-labelledby="details-title" tabindex="-1">
+  <p class="eyebrow">12 December 2027 · Jaipur</p>
+  <h2 id="details-title">Mira &amp; Dev</h2>
+  <p>Together with our families, we invite you to celebrate our wedding.</p>
+  <ul class="events">
+    <li><strong>Mehendi</strong><time datetime="2027-12-10T16:00:00+05:30">10 December · 4 pm</time></li>
+    <li><strong>Sangeet</strong><time datetime="2027-12-11T19:00:00+05:30">11 December · 7 pm</time></li>
+    <li><strong>Wedding</strong><time datetime="2027-12-12T18:00:00+05:30">12 December · 6 pm</time></li>
+  </ul>
+  <a class="button" href="#walk">Replay the opening ↑</a>
+</section>
+</main>
+<script>
+const runway = document.querySelector('.runway');
+const stage = document.querySelector('.stage');
+const copies = [...document.querySelectorAll('[data-copy]')];
+const sorts = [...document.querySelectorAll('.sort')];
+const next = document.querySelector('#next');
+const back = document.querySelector('#back');
+const sound = document.querySelector('#sound');
+const details = document.querySelector('#details');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+const chapters = [
+  {name:'The shop window', button:'Step inside ↓', stop:0},
+  {name:'Set the type', button:'Pull the first print ↓', stop:.47},
+  {name:'The first impression', button:'See what’s planned ↓', stop:.96}
+];
+let current = 0;
+let frame = 0;
+let audio;
+
+const limit = value => Math.max(0, Math.min(1, value));
+function between(value, start, end) {
+  const step = limit((value - start) / (end - start));
+  return step * step * (3 - 2 * step);
+}
+function playPress() {
+  if (!audio || audio.state !== 'running' || sound.getAttribute('aria-pressed') !== 'true') return;
+  const now = audio.currentTime;
+  const tone = audio.createOscillator();
+  const volume = audio.createGain();
+  tone.type = 'triangle';
+  tone.frequency.setValueAtTime(150, now);
+  tone.frequency.exponentialRampToValueAtTime(42, now + .13);
+  volume.gain.setValueAtTime(.13, now);
+  volume.gain.exponentialRampToValueAtTime(.001, now + .18);
+  tone.connect(volume).connect(audio.destination);
+  tone.start(now);
+  tone.stop(now + .2);
+}
+function render() {
+  frame = 0;
+  const distance = Math.max(1, runway.offsetHeight - stage.offsetHeight);
+  const progress = limit(-runway.getBoundingClientRect().top / distance);
+  const index = progress >= .79 ? 2 : progress >= .28 ? 1 : 0;
+  const p = motion.matches ? chapters[index].stop : progress;
+  const assembly = between(p,.19,.50);
+  const roll = between(p,.49,.63);
+  const press = between(p,.63,.72) * (1 - between(p,.74,.87));
+  const peel = between(p,.75,.96);
+  const values = {
+    '--progress':progress, '--shop':1-between(p,.12,.33), '--zoom':1+1.56*between(p,0,.32),
+    '--machine':between(p,.16,.36), '--cover':between(p,.73,.84), '--type-drop':(15*press)+'px',
+    '--roller':between(p,.46,.50)*(1-between(p,.62,.67)), '--roller-y':(roll*535)+'%',
+    '--platen':between(p,.61,.68)*(1-between(p,.78,.86)), '--press-angle':(83-83*press)+'deg',
+    '--sheet':between(p,.72,.79), '--peel':(-10+10*peel)+'%',
+    '--paper-angle':(5-8*peel)+'deg','--paper-tilt':(40-40*peel)+'deg',
+    '--print':between(p,.77,.86),'--ink-wipe':((1-between(p,.78,.95))*100)+'%'
+  };
+  for (const [key,value] of Object.entries(values)) stage.style.setProperty(key,value);
+  sorts.forEach((sort,i) => {
+    const settled = 1-limit(assembly*(1+i*.1)-i*.1);
+    sort.style.setProperty('--type-x', (settled*(i%2 ? 120 : -115))+'px');
+    sort.style.setProperty('--type-y', (settled*(i<4 ? -74 : 66))+'px');
+    sort.style.setProperty('--type-angle', (settled*(i%2 ? 22 : -19))+'deg');
+    sort.style.setProperty('--sort-opacity', 1-settled);
+  });
+  document.querySelector('#meter').setAttribute('aria-valuenow', Math.round(progress*100));
+  if (index === current) return;
+  if (index > current) playPress();
+  current = index;
+  copies.forEach((copy,i) => { copy.hidden = i !== index; });
+  document.querySelector('#chapter').textContent = '0'+(index+1)+' / 03';
+  document.querySelector('#chapter-name').textContent = chapters[index].name;
+  next.textContent = chapters[index].button;
+  if (!index && document.activeElement === back) next.focus({preventScroll:true});
+  back.hidden = index === 0;
+}
+function queue() {
+  if (!frame) frame = requestAnimationFrame(render);
+}
+function go(index) {
+  const top = scrollY + runway.getBoundingClientRect().top + (runway.offsetHeight-stage.offsetHeight)*chapters[index].stop;
+  window.scrollTo({top,behavior:motion.matches?'instant':'smooth'});
+}
+next.addEventListener('click', () => {
+  if (current < chapters.length-1) go(current+1);
+  else {
+    details.focus({preventScroll:true});
+    details.scrollIntoView({behavior:motion.matches?'instant':'smooth'});
+  }
+});
+back.addEventListener('click', () => go(Math.max(0,current-1)));
+sound.addEventListener('click', async () => {
+  const enabled = sound.getAttribute('aria-pressed') !== 'true';
+  if (enabled) {
+    audio ||= new AudioContext();
+    await audio.resume();
+  }
+  sound.setAttribute('aria-pressed',String(enabled));
+  sound.textContent = enabled?'Sound on':'Sound off';
+  if (enabled) playPress();
+});
+window.addEventListener('scroll',queue,{passive:true});
+window.addEventListener('resize',queue);
+motion.addEventListener('change',queue);
+render();
+</script>
+</body>
+</html>
