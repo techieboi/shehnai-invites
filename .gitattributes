@@ -2,3 +2,5 @@
 public/** -text
 public/studio*.js text eol=lf
 public/studio.css text eol=lf
+# Keep the exact bytes Netlify recorded for the first production migration.
+netlify/database/migrations/20261205120000_create_studio.sql -text whitespace=cr-at-eol
