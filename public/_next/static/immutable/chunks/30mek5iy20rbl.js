@@ -1,0 +1,4 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="e89276f0-9caf-c387-9d95-3693e01f7c43")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,987185,t=>{"use strict";var e=t.i(843476),s=t.i(522016),i=t.i(271645);t.s(["IntentLink",0,function({href:t,className:c,children:n}){let[u,a]=(0,i.useState)(!1),l=()=>a(!0);return(0,e.jsx)(s.default,{href:t,prefetch:!!u&&null,onPointerEnter:l,onTouchStart:l,onFocus:l,className:c,children:n})}])},86146,t=>{t.v(e=>Promise.all(["static/immutable/chunks/1u7gz6480ycxh.js","static/immutable/chunks/32-i2i5kmdwwt.js","static/immutable/chunks/23g19cp808sjz.js"].map(e=>t.l(e))).then(()=>e(760420)))}]);
+
+//# debugId=e89276f0-9caf-c387-9d95-3693e01f7c43

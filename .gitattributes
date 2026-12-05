@@ -1,0 +1,4 @@
+* text=auto eol=lf
+public/** -text
+public/studio*.js text eol=lf
+public/studio.css text eol=lf

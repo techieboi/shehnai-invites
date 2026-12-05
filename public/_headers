@@ -1,0 +1,4 @@
+/*
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https://assets.saath.studio; font-src 'self' data:; connect-src 'self' https://assets.saath.studio; worker-src 'self' blob:; form-action 'self'; object-src 'none'; frame-ancestors 'none'
