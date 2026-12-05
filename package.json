@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node --check src/invitations.mjs"
+    "build": "node --check src/invitations.mjs && node scripts/check-static-pages.mjs"
   },
   "dependencies": {
     "@netlify/database": "2.0.4",
