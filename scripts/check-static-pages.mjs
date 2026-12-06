@@ -14,6 +14,10 @@ function checkStream(stream) {
   while (offset < bytes.length) {
     header.lastIndex = offset;
     if (!header.test(bytes)) throw new Error(`invalid record header at byte ${offset}`);
+    // Empty IDs are used for resource hints, but must not hide an oversized record.
+    if (header.lastIndex === offset + 1 && !bytes.startsWith("HL[", header.lastIndex)) {
+      throw new Error(`invalid record header at byte ${offset}`);
+    }
     sizedRecord.lastIndex = header.lastIndex;
     const sized = sizedRecord.exec(bytes);
     if (sized) {
