@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c34">
+  <meta name="description" content="A moonlit wedding invitation for Mira and Kabir. An original interactive preview by Shehnai Invites.">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Midnight Post · A wedding invitation you can open">
+  <meta property="og:description" content="Touch the wax seal, unfold the invitation, and enter Mira and Kabir's moonlit celebration. An interactive Shehnai Invites sample.">
+  <meta property="og:image" content="https://thriving-selkie-fd850c.netlify.app/wedding-sample/midnight-post/assets/midnight-post-office.webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="Moonlit Jaipur post office with a bundle of wedding letters">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Midnight Post · Mira & Kabir</title>
+  <link rel="icon" type="image/png" href="../../icon.png">
+  <link rel="apple-touch-icon" href="../../apple-icon.png">
+  <link rel="preload" as="image" href="./assets/envelope-closed.webp">
+  <link rel="preload" as="image" href="./assets/envelope-open.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./cover.css">
+  <link rel="stylesheet" href="./mobile.css">
+  <link rel="stylesheet" href="./nav.css">
+  <script src="./script.js" defer></script>
+  <script src="./cover.js" defer></script>
+  <script src="./nav.js" defer></script>
+</head>
+<body>
+  <div class="invite-shell">
+  <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Invitation chapters" hidden>
+    <a href="#cover" data-restart aria-label="Return to the sealed invitation" aria-current="location"><span class="chapter-index">I</span><span>Start</span></a>
+    <a href="#story" aria-label="Our story"><span class="chapter-index">II</span><span>Story</span></a>
+    <a href="#events" aria-label="Celebration days"><span class="chapter-index">III</span><span>Days</span></a>
+    <a href="#reveal" aria-label="A little surprise"><span class="chapter-index">IV</span><span>Secret</span></a>
+    <a href="#rsvp" aria-label="Reply to the invitation"><span class="chapter-index">V</span><span>RSVP</span></a>
+  </nav>
+
+  <main>
+    <section class="cover" id="cover" aria-label="Open the wedding invitation">
+      <div class="cover-art">
+        <div class="cover-open-painting" aria-hidden="true"></div>
+        <div class="cover-letter-content" id="cover-note" aria-hidden="true">
+          <p class="cover-overline">THE MIDNIGHT POST</p>
+          <p class="cover-invite-line">with our families, we invite you to celebrate</p>
+          <h1>Mira <em>&</em><br>Kabir</h1>
+          <span class="cover-rule">✦</span>
+          <p class="cover-date">18—20 FEBRUARY 2027</p>
+          <p class="cover-city">JAIPUR · INDIA</p>
+        </div>
+        <div class="cover-flap cover-flap-top" aria-hidden="true"></div>
+        <div class="cover-flap cover-flap-bottom" aria-hidden="true"></div>
+        <div class="cover-flap cover-flap-left" aria-hidden="true"></div>
+        <div class="cover-flap cover-flap-right" aria-hidden="true"></div>
+        <div class="cover-light" aria-hidden="true"></div>
+      </div>
+      <button type="button" class="cover-trigger" id="cover-envelope" aria-label="Press the wax seal to open Mira and Kabir’s invitation" aria-expanded="false" aria-controls="cover-note"><span class="cover-seal" aria-hidden="true"><span>M <i>✧</i> K</span></span></button>
+      <div class="cover-topline" aria-hidden="true"><span>✦</span> A LETTER FOR YOU <span>✦</span></div>
+      <div class="cover-bottom" id="cover-bottom"><p class="cover-hint" id="cover-hint">Touch the seal to open</p><button type="button" class="cover-continue" id="cover-continue" hidden>Scroll to continue <span aria-hidden="true">↓</span></button><a href="#invitation" class="cover-skip" id="cover-skip">Skip opening</a></div>
+      <p class="cover-status sr-only" id="cover-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="hero" id="invitation" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Moonlit Jaipur post office with letters, a lantern and a view of the city"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-topline"><span>Special delivery · Jaipur, India</span><span>18—20 February 2027</span></div>
+      <div class="hero-content">
+        <div class="hero-sigil" aria-hidden="true">M <span>✧</span> K</div>
+        <p class="eyebrow light">A letter from us to you</p>
+        <h1 id="hero-title">Some stories are<br><em>worth writing home about.</em></h1>
+        <p class="hero-names">Mira <span>&</span> Kabir</p>
+        <p class="hero-intro">Together with our families, we invite you to the beginning of our forever.</p>
+        <a class="button button-light" href="#letter">Read our letter <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="scroll-cue"><span>Scroll to unfold</span><span class="scroll-line"></span></div>
+      <span class="hero-index">No. 001 / Sent with love</span>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="section-side-label">01 / THE LETTER</div>
+      <div class="letter-wrap reveal">
+        <div class="letter-stamp" aria-hidden="true"><span>POSTED WITH LOVE</span><strong>✦</strong><small>JAIPUR · 2027</small></div>
+        <p class="eyebrow">Dearest you,</p>
+        <h2>We found our favourite place.<br><em>It’s beside each other.</em></h2>
+        <p>What began with one missed train, two cups of chai, and a very long conversation has become a lifetime we cannot wait to share. Come celebrate the detours, the dancing, and everything that led us here.</p>
+        <div class="letter-signature"><span>With all our love,</span><strong>Mira & Kabir</strong></div>
+        <div class="letter-bottom"><span>HANDWRITTEN IN SPIRIT</span><span>✧</span><span>DELIVERED TO YOU</span></div>
+      </div>
+      <div class="star-divider" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-heading reveal"><p class="eyebrow">A few favourite frames</p><h2>Little moments,<br><em>big feelings.</em></h2><p>Our story has always lived in the in-between: late walks, shared playlists, and one more photo before we go.</p></div>
+      <div class="collage" aria-label="Photos and memories of Mira and Kabir">
+        <button type="button" class="photo photo-one reveal" data-photo="./assets/rooftop.webp" data-caption="A rooftop, a full moon, and a feeling we knew." aria-label="View rooftop photo"><img src="./assets/rooftop.webp" alt="Mira and Kabir laughing on a Jaipur rooftop" loading="lazy"><span class="photo-caption">The night we knew <span>↗</span></span></button>
+        <div class="collage-note reveal"><span class="note-pin" aria-hidden="true">✳</span><p>“For every road we have taken, I’m glad it led me to you.”</p><small>— from the notes app, 2024</small></div>
+        <button type="button" class="photo photo-two reveal" data-photo="./assets/flower-market.webp" data-caption="Our kind of evening: getting wonderfully lost." aria-label="View flower market photo"><img src="./assets/flower-market.webp" alt="Mira and Kabir walking through a flower market" loading="lazy"><span class="photo-caption">Getting lost together <span>↗</span></span></button>
+        <div class="photo-tape" aria-hidden="true">STILL COLLECTING MOMENTS ✳ STILL COLLECTING MOMENTS ✳</div>
+        <div class="collage-mini reveal"><span class="mini-kicker">A tiny timeline</span><p><b>2022</b> — the train was late</p><p><b>2024</b> — the answer was yes</p><p><b>2027</b> — the rest is ours</p></div>
+      </div>
+    </section>
+
+    <section class="date-section" aria-label="Wedding date">
+      <p class="eyebrow light reveal">Please keep these days for us</p>
+      <div class="date-lockup reveal"><span>18</span><span class="date-dash">—</span><span>20</span></div>
+      <p class="date-month reveal">FEBRUARY 2027 <span>✧</span> JAIPUR, INDIA</p>
+      <p class="date-script reveal">Three days. A thousand memories.</p>
+      <a class="text-link light" id="calendar-link" href="#events">Download calendar reminder <span>↗</span></a>
+      <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+    </section>
+
+    <section class="events-section" id="events">
+      <div class="events-intro reveal"><p class="eyebrow">The celebration itinerary</p><h2>Three days to<br><em>remember.</em></h2><p>Bring your dancing shoes, your loudest cheers, and your whole heart.</p></div>
+      <div class="event-list">
+        <article class="event-card reveal"><div class="event-num">01 <span>THURSDAY</span></div><div class="event-illustration haldi" aria-hidden="true">✺</div><div class="event-copy"><span class="eyebrow">18 February · 4:00 PM</span><h3>Haldi in the sun</h3><p>Marigolds, laughter, and a little bit of yellow everywhere.</p><span class="event-place">The Courtyard · Jaipur</span></div><div class="event-arrow" aria-hidden="true">↗</div></article>
+        <article class="event-card reveal"><div class="event-num">02 <span>FRIDAY</span></div><div class="event-illustration sangeet" aria-hidden="true">♫</div><div class="event-copy"><span class="eyebrow">19 February · 7:30 PM</span><h3>Under the stars</h3><p>Music, midnight snacks, and moves we will talk about for years.</p><span class="event-place">The Moon Garden · Jaipur</span></div><div class="event-arrow" aria-hidden="true">↗</div></article>
+        <article class="event-card reveal"><div class="event-num">03 <span>SATURDAY</span></div><div class="event-illustration wedding" aria-hidden="true">✧</div><div class="event-copy"><span class="eyebrow">20 February · 5:30 PM</span><h3>The wedding</h3><p>One promise, all our favourite people, and a sky full of lights.</p><span class="event-place">The Moon Garden · Jaipur</span></div><div class="event-arrow" aria-hidden="true">↗</div></article>
+      </div>
+      <p class="event-footnote">Venue details are illustrative in this preview.</p>
+    </section>
+
+    <section class="scratch-section" id="reveal">
+      <div class="scratch-copy reveal"><p class="eyebrow light">A note tucked inside</p><h2>One more thing<br><em>before you go...</em></h2><p>Every good letter has a little secret. Scratch the silver to see what we saved for you.</p><span class="scratch-hint">✧ Drag your finger or mouse across the card</span></div>
+      <div class="scratch-card-wrap reveal"><div class="scratch-card" id="scratch-card"><div class="scratch-message"><span>YOUR SECRET INVITATION</span><strong>Meet us beneath<br>the stars.</strong><small>The first dance is yours to start. ✦</small></div><canvas id="scratch-canvas" aria-label="Scratch to reveal a secret invitation"></canvas></div><button class="scratch-reveal-button" id="reveal-button" type="button">Reveal without scratching <span>↗</span></button><p class="scratch-status" id="scratch-status" role="status" aria-live="polite"></p></div>
+    </section>
+
+    <section class="rsvp-section" id="rsvp"><div class="rsvp-flower" aria-hidden="true">✻</div><p class="eyebrow reveal">A reply from you would make our day</p><h2 class="reveal">Will you join us<br><em>for the story?</em></h2><p class="rsvp-intro reveal">This is a demo invitation. Try the RSVP to see how the guest experience feels. No details are sent.</p><form id="rsvp-form" class="rsvp-form reveal"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required placeholder="Write your name here"><fieldset><legend>Will you be there?</legend><label class="radio-choice"><input type="radio" name="attendance" value="yes" required><span>Joyfully accepts</span></label><label class="radio-choice"><input type="radio" name="attendance" value="no"><span>Regretfully declines</span></label></fieldset><button class="button button-dark" type="submit">Preview my reply <span>↗</span></button><p id="rsvp-message" class="rsvp-message" role="status" aria-live="polite"></p></form></section>
+  </main>
+  <footer><div class="footer-top"><span>With love, always</span><strong>M <em>&</em> K</strong><a href="#cover" data-restart>Back to the beginning ↑</a></div><div class="footer-bottom"><span>THE MIDNIGHT POST</span><a href="https://www.instagram.com/shehnainvites/" target="_blank" rel="noopener noreferrer">SHEHNAI INVITES ↗</a></div></footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden><button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo viewer">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></div>
+  </div>
+</body>
+</html>
