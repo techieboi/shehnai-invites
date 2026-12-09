@@ -81,7 +81,7 @@
     $('#reset-preview')?.addEventListener('click', () => { if (frame) frame.src = sampleUrl(document.querySelector('input[name="language"]:checked')?.value || 'en'); });
     document.querySelectorAll('input[name="language"]').forEach(radio => radio.addEventListener('change', () => { if (frame) frame.src = sampleUrl(radio.value); }));
     $('#share-invite')?.addEventListener('click', async () => {
-      const url = new URL(design.sample, location.origin).href;
+      const url = new URL(`/invites/${encodeURIComponent(design.slug)}/`, location.origin).href;
       try {
         if (navigator.share) await navigator.share({ title: `${design.title} wedding invite preview`, url });
         else if (navigator.clipboard) {

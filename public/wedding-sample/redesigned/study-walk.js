@@ -223,7 +223,7 @@
   // never in its small previews, where a tap meant for the page started the music (Gautam, 24 November 2026).
   const soundOK = window.top === window || params.has("sound");
   const SAATH = window.SAATH || {};
-  const brand = SAATH.brand || { name: "saath.studio", url: "https://saath.studio", calendarDomain: "saath.studio" };
+  const brand = SAATH.brand || { name: "Shehnai Invites", url: location.origin, calendarDomain: location.hostname };
   const ROOT = SAATH.root || "/invite/";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // ?film: the video export films the walk (workers/export, 3 November 2026). It's shown like a

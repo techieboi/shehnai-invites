@@ -5,6 +5,7 @@ const section = document.querySelector("#preview-section");
 const cards = document.querySelector("#cards");
 const websiteForm = document.querySelector("#website-form");
 const videoLink = document.querySelector("#make-video");
+const packageDesigns = document.querySelector("#package-designs");
 const query = new URLSearchParams(location.search);
 const themes = {
   deepotsav:{name:"Deepotsav",style:"deepotsav",slug:"ayodhya",city:"Ayodhya",glow:"#735238",ink:"#17182a",gold:"#c9973f",light:"#fff1d4"},
@@ -13,8 +14,17 @@ const themes = {
   jharokha:{name:"Jharokha",style:"jharokha",slug:"jharokha",city:"Jaipur",glow:"#7b4b40",ink:"#21182b",gold:"#d3ad69",light:"#fff1d4"},
   shalimar:{name:"Shalimar",style:"shalimar",slug:"walk-shalimar",city:"Srinagar",glow:"#3d6652",ink:"#121e29",gold:"#c7a663",light:"#f8f0d9"},
 };
-const theme = themes[query.get("design")] || themes.ayodhya;
-const packageSlug = query.get("packageSlug") || theme.slug;
+const requestedPackage = query.get("packageSlug");
+const packageTheme = Object.values(themes).find(item => item.slug === requestedPackage);
+const theme = packageTheme || themes[query.get("design")] || themes.ayodhya;
+const packageSlug = theme.slug;
+const packageArtwork = [
+  { title:"Save the date", file:"save-the-date.webp", story:false },
+  { title:"Printed invitation", file:"printed-invitation.webp", story:false },
+  { title:"Haldi", file:"haldi.webp", story:false },
+  { title:"Sangeet", file:"sangeet.webp", story:false },
+  { title:"Instagram story", file:"instagram-story.webp", story:true },
+];
 let cardSet = [];
 
 function xml(value) {
@@ -102,6 +112,23 @@ form.addEventListener("submit", event => {
     { title:data.event2, slug:"function-2", kind:"event", bride:data.bride, groom:data.groom, date:data.date, city:data.city, when:data.event2when, where:data.event2where },
     { title:"Instagram story", slug:"instagram-story", kind:"story", story:true, bride:data.bride, groom:data.groom, date:data.date, city:data.city },
   ];
+  document.querySelector("#package-artwork-title").textContent = `${theme.name} package artwork`;
+  packageDesigns.replaceChildren();
+  packageArtwork.forEach(art => {
+    const item = document.createElement("article");
+    item.className = "package-artwork-card";
+    const preview = document.createElement("div");
+    preview.className = "package-artwork-preview" + (art.story ? " story" : "");
+    const image = document.createElement("img");
+    image.src = `/invites/packages/${encodeURIComponent(packageSlug)}/${art.file}`;
+    image.alt = `${theme.name} ${art.title} design`;
+    image.loading = "lazy";
+    preview.append(image);
+    const label = document.createElement("h4");
+    label.textContent = art.title;
+    item.append(preview, label);
+    packageDesigns.append(item);
+  });
   cards.replaceChildren();
   cardSet.forEach((card, index) => {
     const item = document.createElement("article");
